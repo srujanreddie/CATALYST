@@ -269,6 +269,24 @@ export const projects: Project[] = [
     client: 'Restore Beauty Salon For Women',
     liveUrl: 'https://restorebeauty.vercel.app/',
   },
+  {
+    id: 'pulsedrop',
+    title: 'PulseDrop',
+    subtitle: 'Samsung to iPhone Proximity File Sharing',
+    category: 'Peer-to-Peer Utility / Cross-Device Web App & Native Blueprint',
+    badge: 'P2P · Cross-Device',
+    tags: ['P2P Utility', 'Cross-Device', 'Web App'],
+    shortDescription:
+      'A proximity file-sharing web app (PulseDrop — Samsung to iPhone Proximity File Sharing) with a live radar discovery stage, cryptographic trust checks, real-time diagnostics, and native Flutter/shader blueprint documentation.',
+    highlights: [
+      'Live Proximity Radar & Controls: Concentric radar UI (Listening for nearby PulseDrop devices), receiving visibility modes (Receiving Off, Paired Devices, Everyone (10m) countdown), editable broadcast name, BLE radio status strip, and Light/Dark mode toggle.',
+      'File & Snippet Transfers: Drag-and-drop multi-file sharing (photos, videos, PDFs, archives) and live UTF-8 text/URL snippet sharing with SHA-256 verification and transfer history.',
+      'Security & Diagnostics Tab: Live ECDSA-P256 TOFU trust store with 4-digit SAS verification, RTT ping & throughput probes, real disk preflight checks, path sanitization tester (../../etc/passwd, CON.txt), and a 6-point Samsung ↔ iPhone hardware verification matrix.',
+      'Native Blueprint Tab: Built-in code viewer for Flutter/Android/iOS configs, custom fragment shaders (proximity_ripple.frag, progress_ring.frag), and CI workflow (build.yml).',
+      'Visual Design: Clean light/dark SaaS interface with royal blue radar rings/CTAs, charcoal status indicators, and monospace cryptographic/telemetry typography.',
+    ],
+    liveUrl: 'https://pulsedrops.ai.studio/',
+  },
 ];
 
 /**
