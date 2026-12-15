@@ -50,19 +50,26 @@ export interface Project {
   title: string;
   /** Optional concise subtitle shown beneath the project title in spotlight/modal views. */
   subtitle?: string;
-  /** Optional short status/achievement label shown top-left (e.g., "Live Web App"). */
+  /** Optional project category shown in the case study modal. */
+  category?: string;
+  /** Optional short status/achievement label shown top-left (e.g., "v6.0.0 · Open Source"). */
   badge?: string;
-  /** Unboxed service tags shown cleanly beneath the project title. */
+  /** Unboxed service tags shown cleanly beneath the project title and used for /work filtering. */
   tags: string[];
   /** Optional static cover image path in `/public/images/...`. When omitted and `liveUrl` is set, a live site preview renders automatically. */
   image?: string;
   shortDescription: string;
+  /** Detailed feature & design highlights displayed in the Project Detail modal. */
+  highlights?: string[];
+  /** Technical stack list displayed in the Project Detail modal. */
+  techStack?: string[];
   /** Optional extended fields displayed inside the Project Detail modal. */
   client?: string;
   year?: string;
   deliverables?: string[];
   outcome?: string;
   liveUrl?: string;
+  repoUrl?: string;
 }
 
 export interface Metric {
@@ -183,36 +190,84 @@ export const services: ServiceCategory[] = [
  */
 export const projects: Project[] = [
   {
-    id: 'krishiveyra',
-    title: 'KRISHIVEYRA',
-    subtitle: 'Crop Doctor & Farmer Digital Assistant',
-    badge: 'Live Web App',
-    tags: ['Web Development', 'Product Design', 'Mobile-First'],
+    id: 'project-rewind',
+    title: 'Project Rewind',
+    subtitle: 'Official Product Website & Distribution Portal',
+    category: 'Developer Tool / Windows Product Showcase & Web UI',
+    badge: 'v6.0.0 · Open Source',
+    tags: ['Developer Tool', 'Product Showcase', 'Web UI'],
     shortDescription:
-      'Mobile-friendly digital assistant for farmers to scan sick crops, get exact medicine recipes and spray schedules, receive weather spray alarms, chat with agronomists, and record farm logs.',
-    deliverables: [
-      'Mobile-First Web App',
-      'Crop Diagnostics Flow',
-      'Spray Schedules & Weather Alarms',
-      'Agronomist Chat & Farm Logs',
+      'Landing page, distribution portal, and embedded React web interface for Project Rewind (v6.0.0)—an open-source, 100% offline Windows 10/11 session "time machine" and workflow recall engine built to prevent work loss from crashes, restarts, or power cuts.',
+    highlights: [
+      'Showcases one-click restoration of desktop apps, File Explorer folders, browser tabs, and PDFs alongside Adaptive Snap Layouts (50/50, 60/40, 3-Pane Focus Grid).',
+      'Highlights 24h / 1h / 15m timeline scrubbing, natural-language & clip: clipboard time-capsule search (SQLite WAL + FTS5), #tag pinned moments (Ctrl+Shift+M), and Daily Recaps.',
+      'Emphasizes privacy-first local architecture: zero cloud uploads, Windows DPAPI encryption, and automatic blocking of password managers and Incognito windows.',
     ],
-    liveUrl: 'https://krishiveyra.ai.studio',
+    techStack: [
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'Framer Motion 12',
+      'Vite 6',
+      '.NET 10 (WebView2 JSON-RPC bridge)',
+      'SQLite',
+      'Chromium MV3',
+    ],
+    liveUrl: 'https://project-rewind.wasmer.app/',
+    repoUrl: 'https://github.com/srujanreddie/project-rewind',
+  },
+  {
+    id: 'krishiveyra',
+    title: 'KrishiVeyra',
+    subtitle: 'AI Precision Agriculture Web App',
+    category: 'Agritech / AI Web Application',
+    badge: 'Agritech · AI',
+    tags: ['AI Web App', 'Agritech', 'Mobile-First'],
+    shortDescription:
+      'A precision agriculture web app designed as a digital agronomist for farmers, extension officers, and rural agro-dealers—featuring an interactive 3D smartphone product showcase and low-bandwidth optimization.',
+    highlights: [
+      'AI Plant Doctor: Upload crop photos to diagnose pathogens and receive organic or chemical treatment recommendations.',
+      'Medicine & Dosage Guide: Translates chemical ratios into practical, easy-to-measure farm metrics such as spoon-per-pump measurements.',
+      'Weather Radar & Farm Diary: Evaluates safe spray windows against wind/rain and logs sowing dates, inputs, and yields with PDF export.',
+      'Live Mandi Rates & Kisan Helpline: Real-time APMC market prices compared against MSP, plus multilingual AI chat support.',
+      'Built for 2G/3G networks using local canvas image compression, text-to-speech, and a high-contrast UI supporting regional Indian languages.',
+    ],
+    liveUrl: 'https://krishiveyra.ai.studio/',
   },
   {
     id: 'cse-sem-1-vault',
     title: 'CSE Sem 1 Noticeboard & Vault',
-    subtitle: 'Academic Cohort Hub & Resource Directory',
-    badge: 'Live Web App',
-    tags: ['Web Development', 'UI/UX Design', 'Resource Hub'],
+    subtitle: 'Academic Tracker & Cohort Noticeboard',
+    category: 'EdTech / Student Productivity SaaS Dashboard',
+    badge: 'SaaS Dashboard',
+    tags: ['EdTech', 'SaaS Dashboard', 'Web UI'],
     shortDescription:
-      'Semester 1 Computer Science and Engineering cohort noticeboard, immediate threats countdown, subject vault, and resource directory.',
-    deliverables: [
-      'Cohort Noticeboard',
-      'Deadline Countdown Tracker',
-      'Subject Vault & Resource Directory',
-      'Responsive Web Application',
+      'A dark-mode academic tracker and cohort noticeboard web app built for a university CSE class (Section B · Room E-139 · CSE Cohort 2026-27) to manage assignments, exams, deadlines, and reference notes in one place.',
+    highlights: [
+      'Multi-Mode Workspace: Switches between Noticeboard and Checklist views with quick-access Predictor, Notes, and Share Portal actions.',
+      'Bento Metrics & Threat Radar: 2-column analytics featuring Workload Distribution (Assignments, Exams, Reference Notes counters) and Threat Radar Clean status indicators for upcoming deadlines.',
+      'Search, Date & Filter Controls: Real-time search, date selector, category filters (All, Assignments, Exams, Materials), plus Hide Checked, Starred, and Print utilities.',
+      'Visual Design: Near-black SaaS dashboard aesthetic with crisp white contrast cards, neon lime-green and soft lavender accents, and geometric sans-serif typography.',
     ],
     liveUrl: 'https://bash-b.vercel.app/',
+  },
+  {
+    id: 'restore-beauty-salon',
+    title: 'Restore Beauty Salon For Women',
+    subtitle: 'Local Business & Appointment Booking Website',
+    category: 'Editorial Business Website & Appointment Booking',
+    badge: '5.0 Rated · Booking',
+    tags: ['Business Website', 'Appointment Booking', 'Editorial'],
+    shortDescription:
+      'A production business website and appointment-booking landing page for Restore Beauty Salon For Women—a women-only salon and cosmetology studio in Pragathi Nagar, Hyderabad led by CIDESCO International Certified cosmetologist K. Shirisha.',
+    highlights: [
+      'Trust & Conversion Hero: Highlights 5.0 Rated · 200+ Verified Reviews · CIDESCO Certified credentials, studio hours (8:00 AM – 10:00 PM), WhatsApp Book Now, and direct inquiry triggers.',
+      'Interactive Service Menu & Accordion: Expandable treatment categories (Facials & Skin Rejuvenation, Hair Care, Grooming, Waxing & Lash Styling, Bridal, Spa & Reflexology Rituals) plus a two-part visual Restore Salon Menu.',
+      'Verified Testimonials Carousel & Local Footer: Interactive 01 / 03 review switcher (200+ Justdial Verified), direct phone/WhatsApp links, street landmark address, and accepted payment options (UPI, Cards, Cash).',
+      'Visual Design: Warm editorial wellness aesthetic pairing white/apricot-peach/cream surfaces with coral-terracotta CTAs and bold uppercase display typography.',
+    ],
+    client: 'Restore Beauty Salon For Women',
+    liveUrl: 'https://restorebeauty.vercel.app/',
   },
 ];
 

@@ -59,7 +59,7 @@ export function ProjectCard({
                 title={`${project.title} live preview`}
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin"
-                className="pointer-events-none h-[200%] w-[200%] origin-top-left scale-50 border-0 bg-[#0b0b0e] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.52]"
+                className="pointer-events-none h-[250%] w-[250%] origin-top-left scale-[0.4] border-0 bg-[#0b0b0e] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.416]"
                 tabIndex={-1}
               />
             </div>

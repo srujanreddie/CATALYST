@@ -44,6 +44,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   }, [project, onClose]);
 
   const safeLiveUrl = getSafeExternalHref(project?.liveUrl);
+  const safeRepoUrl = getSafeExternalHref(project?.repoUrl);
   const showImage = Boolean(project?.image) && !imageError;
 
   return (
@@ -108,12 +109,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Case study details */}
             <div className="p-6 sm:p-10">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#888888]">
-                {project.client && <span>{project.client}</span>}
-                {project.client && project.year && <span aria-hidden="true">·</span>}
-                {project.year && <span className="font-mono tabular-nums">{project.year}</span>}
-                {(project.client || project.year) && project.badge && <span aria-hidden="true">·</span>}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-[#888888]">
+                {project.category && <span>{project.category}</span>}
+                {project.category && project.badge && <span aria-hidden="true">·</span>}
                 {project.badge && <span className="text-neutral-200">{project.badge}</span>}
+                {project.year && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{project.year}</span>
+                  </>
+                )}
               </div>
 
               <h2
@@ -129,13 +134,56 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </p>
               )}
 
-              <p className="mt-4 text-base leading-relaxed text-neutral-300 max-w-2xl">
+              <p className="mt-4 text-base leading-relaxed text-neutral-300 max-w-3xl">
                 {project.shortDescription}
               </p>
 
+              {/* Key Features & Highlights */}
+              {project.highlights && project.highlights.length > 0 && (
+                <div className="mt-7 pt-6 border-t border-white/[0.08]">
+                  <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#888888]">
+                    Key Features &amp; Highlights
+                  </p>
+                  <ul className="mt-4 space-y-3">
+                    {project.highlights.map((highlight, idx) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-3.5 text-sm sm:text-[15px] leading-relaxed text-neutral-200"
+                      >
+                        <span className="mt-0.5 font-mono text-xs text-neutral-500 tabular-nums shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Tech Stack (clean unboxed typographic metadata) */}
+              {project.techStack && project.techStack.length > 0 && (
+                <div className="mt-7 pt-6 border-t border-white/[0.08]">
+                  <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#888888]">
+                    Tech Stack
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm text-neutral-200">
+                    {project.techStack.map((tech, idx) => (
+                      <React.Fragment key={tech}>
+                        {idx > 0 && (
+                          <span aria-hidden="true" className="text-neutral-600">
+                            ·
+                          </span>
+                        )}
+                        <span>{tech}</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {project.outcome && (
-                <div className="mt-6 pt-6 border-t border-white/[0.08]">
-                  <p className="text-xs tracking-[0.18em] uppercase text-[#888888]">
+                <div className="mt-7 pt-6 border-t border-white/[0.08]">
+                  <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#888888]">
                     Outcome
                   </p>
                   <p className="mt-2 text-base font-medium text-white">
@@ -144,35 +192,32 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               )}
 
-              {(project.deliverables?.length || project.tags.length > 0) && (
-                <div className="mt-6 pt-6 border-t border-white/[0.08]">
-                  <p className="text-xs tracking-[0.18em] uppercase text-[#888888]">
-                    Deliverables
-                  </p>
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6 text-sm text-neutral-200">
-                    {(project.deliverables?.length ? project.deliverables : project.tags).map(
-                      (item) => (
-                        <span key={item}>{item}</span>
-                      )
-                    )}
-                  </div>
-                </div>
-              )}
-
+              {/* Action Bar */}
               <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-                {safeLiveUrl ? (
-                  <a
-                    href={safeLiveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#070709] hover:bg-neutral-200 transition-colors duration-150 whitespace-nowrap"
-                  >
-                    <span>Visit Live Project</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                ) : (
-                  <div />
-                )}
+                <div className="flex flex-wrap items-center gap-3">
+                  {safeLiveUrl && (
+                    <a
+                      href={safeLiveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#070709] hover:bg-neutral-200 transition-colors duration-150 whitespace-nowrap"
+                    >
+                      <span>Visit Live Site</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  )}
+                  {safeRepoUrl && (
+                    <a
+                      href={safeRepoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 rounded-xl border border-white/[0.14] px-4 py-2.5 text-sm font-medium text-white hover:border-white/35 transition-colors duration-150 whitespace-nowrap"
+                    >
+                      <span>GitHub Repo</span>
+                      <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                    </a>
+                  )}
+                </div>
 
                 <Link
                   to="/contact"
